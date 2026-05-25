@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VeilleCitoyenne</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <img src="../icons/icon48.png" alt="VeilleCitoyenne" class="logo">
+      <h1>VeilleCitoyenne</h1>
+      <p class="subtitle">Détection de désinformation</p>
+    </header>
+
+    <section class="score-section">
+      <div class="score-ring">
+        <svg viewBox="0 0 120 120" class="ring">
+          <circle cx="60" cy="60" r="50" class="ring-bg"/>
+          <circle cx="60" cy="60" r="50" class="ring-fg" id="score-ring"/>
+        </svg>
+        <div class="score-value">
+          <span id="score-number">—</span>
+          <span class="score-label">/10</span>
+        </div>
+      </div>
+      <div class="score-verdict" id="score-verdict">Analyse en cours...</div>
+    </section>
+
+    <section class="checks-section">
+      <h2>Indicateurs</h2>
+      <ul id="checks-list" class="checks-list">
+        <li class="check-item pending" data-check="clickbait">
+          <span class="check-icon">⏳</span>
+          <span class="check-text">Titre racoleur</span>
+        </li>
+        <li class="check-item pending" data-check="date">
+          <span class="check-icon">⏳</span>
+          <span class="check-text">Date de publication</span>
+        </li>
+        <li class="check-item pending" data-check="sources">
+          <span class="check-icon">⏳</span>
+          <span class="check-text">Sources citées</span>
+        </li>
+        <li class="check-item pending" data-check="length">
+          <span class="check-icon">⏳</span>
+          <span class="check-text">Longueur du contenu</span>
+        </li>
+        <li class="check-item pending" data-check="domain">
+          <span class="check-icon">⏳</span>
+          <span class="check-text">Domaine suspect</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="actions-section">
+      <button id="btn-verify" class="btn btn-primary">Analyser la page</button>
+      <button id="btn-report" class="btn btn-secondary" disabled>Signaler</button>
+    </section>
+
+    <footer>
+      <p class="privacy-note">🔒 Aucune donnée envoyée — analyse locale uniquement</p>
+      <button id="btn-methodology" class="btn-link">Méthodologie</button>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
